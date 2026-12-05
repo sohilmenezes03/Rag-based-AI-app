@@ -260,7 +260,6 @@ Unanswerable questions are reported separately as the number of chunks still ret
 - Persistent vector storage
 - Conversation memory
 - Hybrid retrieval tuning
-- Deployment to a cloud platform
 
 ## Key Learning Outcomes
 

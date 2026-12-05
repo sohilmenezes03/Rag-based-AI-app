@@ -400,7 +400,7 @@ def generate_answer(
     return response.text
 
 
-def build_rag_resources(docs_path: str, google_api_key: str):
+def build_retrieval_resources(docs_path: str):
     documents = load_documents(docs_path)
 
     if not documents:
@@ -408,8 +408,6 @@ def build_rag_resources(docs_path: str, google_api_key: str):
             f"No documents found in {docs_path}. "
             "Place .txt or .pdf files inside the docs folder."
         )
-
-    client = configure_gemini(google_api_key)
 
     bm25_retriever = BM25Retriever(documents, k=5)
     faiss_retriever = FaissRetriever(documents, k=5)
@@ -421,6 +419,13 @@ def build_rag_resources(docs_path: str, google_api_key: str):
     )
 
     reranker = Reranker(k=3)
+
+    return ensemble_retriever, reranker
+
+
+def build_rag_resources(docs_path: str, google_api_key: str):
+    client = configure_gemini(google_api_key)
+    ensemble_retriever, reranker = build_retrieval_resources(docs_path)
 
     return ensemble_retriever, reranker, client
 

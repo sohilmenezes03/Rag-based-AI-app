@@ -1,4 +1,4 @@
-# Python RAG Application
+# Hybrid RAG-Based AI Document Assistant
 
 A Retrieval-Augmented Generation (RAG) application that allows users to ask questions about local .txt and .pdf documents.
 
@@ -57,18 +57,20 @@ The application combines keyword-based retrieval, semantic search, ensemble retr
                              ▼
                     Answer + Source Chunks
 ```
-Features
-- Supports .txt and .pdf documents.
+## Features
+
+- Supports `.txt` and `.pdf` documents.
 - Splits documents into overlapping chunks.
 - Uses BM25 for keyword-based retrieval.
-- Uses FAISS and Sentence Transformers for semantic similarity search.
-- Combines BM25 and FAISS using a weighted ensemble.
-- Uses a Cross-Encoder reranker to improve the ranking of retrieved chunks.
-- Filters weakly relevant results.
+- Uses FAISS with Sentence Transformers for semantic similarity search.
+- Combines BM25 and FAISS using weighted ensemble retrieval.
+- Uses a Cross-Encoder reranker to improve candidate ranking.
+- Filters weakly relevant results before answer generation.
 - Preserves useful context from the same source document.
 - Generates grounded answers using Google Gemini.
 - Displays retrieved source chunks and reranker scores.
-- Includes a small evaluation script for testing retrieval quality.
+- Includes a retrieval evaluation script and question dataset.
+- Runs locally or in Docker.
 
 ## Retrieval Pipeline
 
@@ -151,6 +153,11 @@ first-rag-based-agentic-ai/
 │
 ├── main.py
 ├── evaluate.py
+├── eval_dataset.json
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
 ├── requirements.txt
 ├── README.md
 ├── .env
@@ -159,82 +166,113 @@ first-rag-based-agentic-ai/
 │   ├── sample_nda.txt
 │   └── ...
 └── venv/
+```
 
-.env and venv/ should not be pushed to GitHub.
+`.env` and `venv/` should not be pushed to GitHub.
 
-Setup
+## Setup
 
-1. Clone the repository
-git clone <your-repository-url>
-cd first-rag-based-agentic-ai
-2. Create a virtual environment
-python -m venv venv
+1. **Open a terminal in the project root.**
 
-Activate it:
+2. **Create and activate a virtual environment:**
 
-.\venv\Scripts\Activate.ps1
-3. Install dependencies
-pip install -r requirements.txt
-4. Configure environment variables
+```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+```
 
-Create a .env file:
+3. **Install dependencies:**
 
-GOOGLE_API_KEY=your_google_api_key
-DOCS_PATH=docs
-5. Add documents
+```powershell
+   pip install -r requirements.txt
+```
 
-Place .txt or .pdf files inside:
+4. **Configure environment variables:**
 
-docs/
-Running the Application
+   Copy `.env.example` to `.env` and add your Google API key.
+
+```text
+   GOOGLE_API_KEY=your_google_api_key
+```
+
+5. **Add documents:**
+
+   Place `.txt` or `.pdf` files inside the `docs/` folder.
+
+## Run
+
+```powershell
 streamlit run main.py
+```
 
-Then open the local URL displayed by Streamlit.
+## Run with Docker
 
-Evaluation
+1. Copy `.env.example` to `.env` and add your Google API key.
+2. Build and start the app:
 
-The project includes evaluate.py, which tests whether the retrieval pipeline returns the expected source document for a set of manually curated queries.
+```powershell
+docker compose up --build
+```
 
-Run:
+3. Open http://localhost:8501.
 
+The first build takes a while because it installs PyTorch and downloads both models. The local `docs/` folder is mounted into the container. After changing documents, run `docker compose restart`.
+
+To run the evaluation inside the container:
+
+```powershell
+docker compose run --rm rag-app python evaluate.py
+```
+
+## Evaluation
+
+`evaluate.py` measures retrieval quality on the questions in `eval_dataset.json`. It does not call Gemini, so no API key is needed.
+
+| Category | Questions | What it tests |
+|---|---|---|
+| `direct` | 32 | Wording close to the document |
+| `paraphrase` | 23 | Same meaning in different words |
+| `multi_document` | 6 | Answers that need two documents |
+| `unanswerable` | 10 | Questions the documents do not answer |
+
+```powershell
 python evaluate.py
+python evaluate.py --verbose
+python evaluate.py --output results.json
+```
 
-Example output:
+Metrics are reported before and after reranking:
 
-Test 1
-Query: What is the monthly rent?
-Expected source: sample_rental_agreement.txt
-Retrieved sources: ['sample_rental_agreement.txt']
-Result: PASS
+- **Hit@1 / Hit@k:** an expected document is ranked first / appears anywhere in the results. Hybrid retrieval returns up to 5 chunks and the reranker up to 3.
+- **MRR:** mean reciprocal rank of the first expected document.
+- **SrcRec:** share of expected documents retrieved.
+- **EvidRec:** share of expected evidence passages found in the retrieved chunks.
+- **Pass:** all expected documents and evidence passages were retrieved.
 
-Example evaluation result:
+Unanswerable questions are reported separately as the number of chunks still returned for them.
 
-Total tests: 6
-Passed: 6
-Failed: 0
-Retrieval Accuracy: 100.00%
+> **Note:** The dataset is manually written for the five sample documents. It measures retrieval only, not the quality of generated answers.
 
-Note: This result is based on a small manually curated evaluation set of six queries. It measures source-document retrieval accuracy and should not be interpreted as overall RAG system accuracy.
+## Future Improvements
 
-Future Improvements
-Larger evaluation dataset.
-Answer-level evaluation.
-Support for additional document formats.
-Persistent vector storage.
-Conversation memory.
-Hybrid retrieval tuning.
-Deployment using Docker or a cloud platform.
-Key Learning Outcomes
+- Answer-level evaluation
+- Support for additional document formats
+- Persistent vector storage
+- Conversation memory
+- Hybrid retrieval tuning
+- Deployment to a cloud platform
+
+## Key Learning Outcomes
 
 This project demonstrates practical implementation of:
 
-Retrieval-Augmented Generation
-Hybrid search
-Dense vector retrieval
-Keyword-based retrieval
-FAISS indexing
-Ensemble retrieval
-Cross-Encoder reranking
+- Retrieval-Augmented Generation
+- Hybrid search
+- Dense vector retrieval
+- Keyword-based retrieval
+- FAISS indexing
+- Ensemble retrieval
+- Cross-Encoder reranking
 Document chunking
 Context selection
 LLM-based answer generation

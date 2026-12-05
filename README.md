@@ -69,7 +69,8 @@ The application combines keyword-based retrieval, semantic search, ensemble retr
 - Preserves useful context from the same source document.
 - Generates grounded answers using Google Gemini.
 - Displays retrieved source chunks and reranker scores.
-- Includes a small evaluation script for testing retrieval quality.
+- Includes a retrieval evaluation script and question dataset.
+- Runs locally or in Docker.
 
 ## Retrieval Pipeline
 
@@ -152,6 +153,11 @@ first-rag-based-agentic-ai/
 │
 ├── main.py
 ├── evaluate.py
+├── eval_dataset.json
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
 ├── requirements.txt
 ├── README.md
 ├── .env
@@ -199,46 +205,62 @@ first-rag-based-agentic-ai/
 streamlit run main.py
 ```
 
+## Run with Docker
+
+1. Copy `.env.example` to `.env` and add your Google API key.
+2. Build and start the app:
+
+```powershell
+docker compose up --build
+```
+
+3. Open http://localhost:8501.
+
+The first build takes a while because it installs PyTorch and downloads both models. The local `docs/` folder is mounted into the container. After changing documents, run `docker compose restart`.
+
+To run the evaluation inside the container:
+
+```powershell
+docker compose run --rm rag-app python evaluate.py
+```
+
 ## Evaluation
 
-The project includes `evaluate.py`, which tests whether the retrieval pipeline returns the expected source document for a set of manually curated queries.
+`evaluate.py` measures retrieval quality on the questions in `eval_dataset.json`. It does not call Gemini, so no API key is needed.
 
-Run:
+| Category | Questions | What it tests |
+|---|---|---|
+| `direct` | 32 | Wording close to the document |
+| `paraphrase` | 23 | Same meaning in different words |
+| `multi_document` | 6 | Answers that need two documents |
+| `unanswerable` | 10 | Questions the documents do not answer |
 
 ```powershell
 python evaluate.py
+python evaluate.py --verbose
+python evaluate.py --output results.json
 ```
 
-**Example output:**
+Metrics are reported before and after reranking:
 
-```text
-Test 1
-Query: What is the monthly rent?
-Expected source: sample_rental_agreement.txt
-Retrieved sources: ['sample_rental_agreement.txt']
-Result: PASS
-```
+- **Hit@1 / Hit@k:** an expected document is ranked first / appears anywhere in the results. Hybrid retrieval returns up to 5 chunks and the reranker up to 3.
+- **MRR:** mean reciprocal rank of the first expected document.
+- **SrcRec:** share of expected documents retrieved.
+- **EvidRec:** share of expected evidence passages found in the retrieved chunks.
+- **Pass:** all expected documents and evidence passages were retrieved.
 
-**Example evaluation result:**
+Unanswerable questions are reported separately as the number of chunks still returned for them.
 
-```text
-Total tests: 6
-Passed: 6
-Failed: 0
-Retrieval Accuracy: 100.00%
-```
-
-> **Note:** This result is based on a small manually curated evaluation set of six queries. It measures source-document retrieval accuracy and should not be interpreted as overall RAG system accuracy.
+> **Note:** The dataset is manually written for the five sample documents. It measures retrieval only, not the quality of generated answers.
 
 ## Future Improvements
 
-- Larger evaluation dataset
 - Answer-level evaluation
 - Support for additional document formats
 - Persistent vector storage
 - Conversation memory
 - Hybrid retrieval tuning
-- Deployment using Docker or a cloud platform
+- Deployment to a cloud platform
 
 ## Key Learning Outcomes
 

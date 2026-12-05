@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "q001",
+    "category": "direct",
+    "query": "What is the monthly rent?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "monthly rent of INR 18,000"
+      }
+    ],
+    "reference_answer": "INR 18,000."
+  },
+  {
+    "id": "q002",
+    "category": "direct",
+    "query": "Who is the tenant?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "the Tenant, Ms. Rhea D'Souza"
+      }
+    ],
+    "reference_answer": "Ms. Rhea D'Souza."
+  },
+  {
+    "id": "q003",
+    "category": "direct",
+    "query": "Who is the landlord in the rental agreement?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "the Landlord, Mr. Arun Naik"
+      }
+    ],
+    "reference_answer": "Mr. Arun Naik."
+  },
+  {
+    "id": "q004",
+    "category": "direct",
+    "query": "Where is the rented property located?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "Flat 204, Green Valley Apartments, Margao, Goa"
+      }
+    ],
+    "reference_answer": "Flat 204, Green Valley Apartments, Margao, Goa."
+  },
+  {
+    "id": "q005",
+    "category": "direct",
+    "query": "When does the tenancy begin and end?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "begins on 1 July 2026 and ends on 30 June 2027"
+      }
+    ],
+    "reference_answer": "From 1 July 2026 to 30 June 2027."
+  },
+  {
+    "id": "q006",
+    "category": "direct",
+    "query": "What is the security deposit?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "security deposit of INR 36,000"
+      }
+    ],
+    "reference_answer": "A refundable INR 36,000."
+  },
+  {
+    "id": "q007",
+    "category": "direct",
+    "query": "How many days notice is required to terminate the rental agreement?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "30 days' written notice. If the Tenant leaves"
+      }
+    ],
+    "reference_answer": "30 days' written notice."
+  },
+  {
+    "id": "q008",
+    "category": "direct",
+    "query": "What happens if the tenant leaves without notice?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "one month's rent may be deducted from the security deposit"
+      }
+    ],
+    "reference_answer": "One month's rent may be deducted from the deposit."
+  },
+  {
+    "id": "q009",
+    "category": "direct",
+    "query": "Can the tenant sublet the property?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "shall not sublet the property"
+      }
+    ],
+    "reference_answer": "Only with the Landlord's written permission."
+  },
+  {
+    "id": "q010",
+    "category": "paraphrase",
+    "query": "By which date each month must I pay for the flat, and how?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "on or before the 5th day of each month. Rent shall be paid by bank transfer"
+      }
+    ],
+    "reference_answer": "By the 5th, by bank transfer."
+  },
+  {
+    "id": "q011",
+    "category": "paraphrase",
+    "query": "What can the owner subtract from the money I paid upfront for the apartment?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "may deduct unpaid rent, utility charges, or repair costs"
+      }
+    ],
+    "reference_answer": "Unpaid rent, utility charges, or repair costs caused by the tenant."
+  },
+  {
+    "id": "q012",
+    "category": "paraphrase",
+    "query": "Am I allowed to run a business from the flat?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "shall not use the property for illegal activity or commercial operations"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q013",
+    "category": "paraphrase",
+    "query": "Who takes care of small everyday repairs in the house?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "Minor day-to-day maintenance shall be the Tenant's responsibility"
+      }
+    ],
+    "reference_answer": "The tenant."
+  },
+  {
+    "id": "q014",
+    "category": "paraphrase",
+    "query": "How can the lease be extended after it expires?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "unless renewed in writing by both parties"
+      }
+    ],
+    "reference_answer": "By written renewal by both parties."
+  },
+  {
+    "id": "q015",
+    "category": "paraphrase",
+    "query": "How are disagreements between the landlord and tenant settled?",
+    "expected_sources": [
+      "sample_rental_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "disputes may be referred to mediation or a court having jurisdiction in Goa"
+      }
+    ],
+    "reference_answer": "Discussion first, then mediation or a Goa court."
+  },
+  {
+    "id": "q016",
+    "category": "direct",
+    "query": "What is the purpose of the NDA?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "protect confidential information shared for discussion of a possible software development project"
+      }
+    ],
+    "reference_answer": "To protect information shared while discussing a possible software project."
+  },
+  {
+    "id": "q017",
+    "category": "direct",
+    "query": "What is the Disclosing Party?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "The party sharing confidential information is called the Disclosing Party"
+      }
+    ],
+    "reference_answer": "The party sharing confidential information."
+  },
+  {
+    "id": "q018",
+    "category": "direct",
+    "query": "What is the Receiving Party?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "The party receiving confidential information is called the Receiving Party"
+      }
+    ],
+    "reference_answer": "The party receiving confidential information."
+  },
+  {
+    "id": "q019",
+    "category": "direct",
+    "query": "What counts as Confidential Information under the NDA?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "business plans, source code, product designs, customer data"
+      }
+    ],
+    "reference_answer": "Business plans, source code, designs, customer data, pricing, technical documents, passwords, internal processes."
+  },
+  {
+    "id": "q020",
+    "category": "direct",
+    "query": "How long do the confidentiality obligations last under the NDA?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "continue for 3 years from the date of disclosure"
+      }
+    ],
+    "reference_answer": "3 years from disclosure."
+  },
+  {
+    "id": "q021",
+    "category": "direct",
+    "query": "What are the exclusions from confidential information?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "already public, already known to the Receiving Party, independently developed"
+      }
+    ],
+    "reference_answer": "Public, already known, independently developed, or lawfully received from elsewhere."
+  },
+  {
+    "id": "q022",
+    "category": "paraphrase",
+    "query": "Can I pass on the secrets I was told to someone else?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "shall not disclose it to any third party without written consent"
+      }
+    ],
+    "reference_answer": "Only with written consent."
+  },
+  {
+    "id": "q023",
+    "category": "paraphrase",
+    "query": "What must happen to the shared materials if the sharer asks for them back?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "shall return or destroy confidential materials"
+      }
+    ],
+    "reference_answer": "They must be returned or destroyed."
+  },
+  {
+    "id": "q024",
+    "category": "paraphrase",
+    "query": "What can the sharing side do if its secrets are leaked?",
+    "expected_sources": [
+      "sample_nda.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "may seek legal remedies available under applicable law"
+      }
+    ],
+    "reference_answer": "Seek legal remedies."
+  },
+  {
+    "id": "q025",
+    "category": "direct",
+    "query": "Who is the employee in the employment agreement?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "the Employee, Mr. Sameer Fernandes"
+      }
+    ],
+    "reference_answer": "Mr. Sameer Fernandes."
+  },
+  {
+    "id": "q026",
+    "category": "direct",
+    "query": "Which company is the employer?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "between TechNova Solutions Pvt. Ltd."
+      }
+    ],
+    "reference_answer": "TechNova Solutions Pvt. Ltd."
+  },
+  {
+    "id": "q027",
+    "category": "direct",
+    "query": "What position will the employee hold?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "shall work as a Junior Software Developer"
+      }
+    ],
+    "reference_answer": "Junior Software Developer."
+  },
+  {
+    "id": "q028",
+    "category": "direct",
+    "query": "When does employment begin?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "Employment begins on 1 August 2026"
+      }
+    ],
+    "reference_answer": "1 August 2026."
+  },
+  {
+    "id": "q029",
+    "category": "direct",
+    "query": "What is the employee's monthly salary?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "salary of INR 45,000 per month"
+      }
+    ],
+    "reference_answer": "INR 45,000, subject to taxes and deductions."
+  },
+  {
+    "id": "q030",
+    "category": "direct",
+    "query": "What are the standard working hours?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "9:30 AM to 6:30 PM from Monday to Friday"
+      }
+    ],
+    "reference_answer": "9:30 AM to 6:30 PM, Monday to Friday."
+  },
+  {
+    "id": "q031",
+    "category": "direct",
+    "query": "How long is the probation period?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "on probation for three months"
+      }
+    ],
+    "reference_answer": "Three months."
+  },
+  {
+    "id": "q032",
+    "category": "direct",
+    "query": "What notice is required to terminate employment after probation?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "30 days' written notice or salary in lieu of notice"
+      }
+    ],
+    "reference_answer": "30 days' written notice or salary in lieu."
+  },
+  {
+    "id": "q033",
+    "category": "paraphrase",
+    "query": "If I want to quit during my first three months, how much warning do I give?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "terminate employment by giving 7 days' written notice"
+      }
+    ],
+    "reference_answer": "7 days' written notice."
+  },
+  {
+    "id": "q034",
+    "category": "paraphrase",
+    "query": "Who owns the programs I write at my job?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "shall belong to the Company"
+      }
+    ],
+    "reference_answer": "The Company, if related to company work."
+  },
+  {
+    "id": "q035",
+    "category": "paraphrase",
+    "query": "After I leave the firm, can I approach its customers?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "shall not directly solicit the Company's clients"
+      }
+    ],
+    "reference_answer": "Not directly using confidential information, for 12 months."
+  },
+  {
+    "id": "q036",
+    "category": "paraphrase",
+    "query": "Must I keep company secrets even after resigning?",
+    "expected_sources": [
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "during or after employment"
+      }
+    ],
+    "reference_answer": "Yes."
+  },
+  {
+    "id": "q037",
+    "category": "direct",
+    "query": "What information does DemoMart collect?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "name, email address, phone number, delivery address, order history"
+      }
+    ],
+    "reference_answer": "Name, email, phone, address, order history, payment status, device information."
+  },
+  {
+    "id": "q038",
+    "category": "direct",
+    "query": "Does DemoMart store full card numbers?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "does not store full card numbers"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q039",
+    "category": "direct",
+    "query": "Who does DemoMart share user data with?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "delivery partners, payment processors, cloud hosting providers, and legal authorities"
+      }
+    ],
+    "reference_answer": "Delivery partners, payment processors, cloud hosts, and legal authorities when required."
+  },
+  {
+    "id": "q040",
+    "category": "direct",
+    "query": "How long is user data retained?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "retained as long as necessary for service delivery"
+      }
+    ],
+    "reference_answer": "As long as necessary for service, legal, fraud and record needs."
+  },
+  {
+    "id": "q041",
+    "category": "direct",
+    "query": "What is the contact email for privacy questions?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "privacy@demomart.example"
+      }
+    ],
+    "reference_answer": "privacy@demomart.example."
+  },
+  {
+    "id": "q042",
+    "category": "paraphrase",
+    "query": "Can I ask the shop to erase what it knows about me?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "request access, correction, or deletion of their personal information"
+      }
+    ],
+    "reference_answer": "Yes, by contacting support."
+  },
+  {
+    "id": "q043",
+    "category": "paraphrase",
+    "query": "Is a 15-year-old meant to use this service?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "not intended for users below 18 years of age"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q044",
+    "category": "paraphrase",
+    "query": "Why does the company process my details?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "create accounts, process orders, provide customer support"
+      }
+    ],
+    "reference_answer": "Accounts, orders, support, improvement, fraud prevention, updates."
+  },
+  {
+    "id": "q045",
+    "category": "paraphrase",
+    "query": "Is my data guaranteed to be completely safe?",
+    "expected_sources": [
+      "sample_privacy_policy.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "no system is completely secure"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q046",
+    "category": "direct",
+    "query": "How many days do I have to return a product?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "returned within 7 days of delivery"
+      }
+    ],
+    "reference_answer": "7 days from delivery, if unused and in original condition."
+  },
+  {
+    "id": "q047",
+    "category": "direct",
+    "query": "How long do refunds take?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "Refunds may take 5 to 10 business days after approval"
+      }
+    ],
+    "reference_answer": "5 to 10 business days after approval."
+  },
+  {
+    "id": "q048",
+    "category": "direct",
+    "query": "When is an order confirmed?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "confirmed only after successful payment and acceptance by DemoMart"
+      }
+    ],
+    "reference_answer": "After successful payment and acceptance."
+  },
+  {
+    "id": "q049",
+    "category": "direct",
+    "query": "Which laws govern the Terms and Conditions?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "governed by the laws of India"
+      }
+    ],
+    "reference_answer": "The laws of India."
+  },
+  {
+    "id": "q050",
+    "category": "paraphrase",
+    "query": "For what reasons might the store call off my purchase?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "cancel orders due to stock issues, pricing errors, or suspected fraud"
+      }
+    ],
+    "reference_answer": "Stock issues, pricing errors, or suspected fraud."
+  },
+  {
+    "id": "q051",
+    "category": "paraphrase",
+    "query": "Is the promised shipping date guaranteed?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "Delivery timelines are estimates"
+      }
+    ],
+    "reference_answer": "No, timelines are estimates."
+  },
+  {
+    "id": "q052",
+    "category": "paraphrase",
+    "query": "Who is responsible for keeping my password secret?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "responsible for keeping their login credentials confidential"
+      }
+    ],
+    "reference_answer": "The user."
+  },
+  {
+    "id": "q053",
+    "category": "paraphrase",
+    "query": "Can the listed cost of an item change without warning?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "Prices may change without prior notice"
+      }
+    ],
+    "reference_answer": "Yes."
+  },
+  {
+    "id": "q054",
+    "category": "paraphrase",
+    "query": "Is the shop liable for indirect losses I suffer?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "shall not be liable for indirect, incidental, or consequential losses"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q055",
+    "category": "paraphrase",
+    "query": "Am I allowed to try to hack into the site?",
+    "expected_sources": [
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "shall not misuse the platform, attempt unauthorized access"
+      }
+    ],
+    "reference_answer": "No."
+  },
+  {
+    "id": "q056",
+    "category": "multi_document",
+    "query": "Compare the monthly rent with the monthly salary.",
+    "expected_sources": [
+      "sample_rental_agreement.txt",
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "monthly rent of INR 18,000"
+      },
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "salary of INR 45,000 per month"
+      }
+    ],
+    "reference_answer": "Rent INR 18,000; salary INR 45,000."
+  },
+  {
+    "id": "q057",
+    "category": "multi_document",
+    "query": "Compare the notice periods for ending the rental agreement and ending employment after probation.",
+    "expected_sources": [
+      "sample_rental_agreement.txt",
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "30 days' written notice"
+      },
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "30 days' written notice or salary in lieu"
+      }
+    ],
+    "reference_answer": "Both 30 days; employment also allows salary in lieu."
+  },
+  {
+    "id": "q058",
+    "category": "multi_document",
+    "query": "What confidentiality duties appear in the NDA and in the employment agreement?",
+    "expected_sources": [
+      "sample_nda.txt",
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_nda.txt",
+        "text": "shall not disclose it to any third party"
+      },
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "shall not disclose confidential business"
+      }
+    ],
+    "reference_answer": "Both prohibit disclosing confidential information."
+  },
+  {
+    "id": "q059",
+    "category": "multi_document",
+    "query": "When do the tenancy and the employment each start?",
+    "expected_sources": [
+      "sample_rental_agreement.txt",
+      "sample_employment_agreement.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "tenancy begins on 1 July 2026"
+      },
+      {
+        "source": "sample_employment_agreement.txt",
+        "text": "Employment begins on 1 August 2026"
+      }
+    ],
+    "reference_answer": "1 July 2026 and 1 August 2026."
+  },
+  {
+    "id": "q060",
+    "category": "multi_document",
+    "query": "How do dispute resolution rules differ between the rental agreement and the terms and conditions?",
+    "expected_sources": [
+      "sample_rental_agreement.txt",
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_rental_agreement.txt",
+        "text": "referred to mediation or a court"
+      },
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "submitted to courts having jurisdiction in Goa"
+      }
+    ],
+    "reference_answer": "Rental allows mediation or Goa court; terms refer to Goa courts."
+  },
+  {
+    "id": "q061",
+    "category": "multi_document",
+    "query": "What does DemoMart say about payment data and when orders are confirmed?",
+    "expected_sources": [
+      "sample_privacy_policy.txt",
+      "sample_terms_and_conditions.txt"
+    ],
+    "evidence": [
+      {
+        "source": "sample_privacy_policy.txt",
+        "text": "does not store full card numbers"
+      },
+      {
+        "source": "sample_terms_and_conditions.txt",
+        "text": "confirmed only after successful payment"
+      }
+    ],
+    "reference_answer": "Full card numbers are not stored; orders confirm after payment and acceptance."
+  },
+  {
+    "id": "q062",
+    "category": "unanswerable",
+    "query": "What is the pet policy in the rental agreement?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q063",
+    "category": "unanswerable",
+    "query": "How much is the monthly parking fee for the apartment?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q064",
+    "category": "unanswerable",
+    "query": "How many days of annual leave does the employee get?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q065",
+    "category": "unanswerable",
+    "query": "What is the employee's yearly bonus?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q066",
+    "category": "unanswerable",
+    "query": "What is the financial penalty amount for breaching the NDA?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q067",
+    "category": "unanswerable",
+    "query": "What is DemoMart's customer care phone number?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q068",
+    "category": "unanswerable",
+    "query": "Does DemoMart offer a warranty on electronics?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q069",
+    "category": "unanswerable",
+    "query": "What is the capital of France?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q070",
+    "category": "unanswerable",
+    "query": "How do I bake a chocolate cake?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  },
+  {
+    "id": "q071",
+    "category": "unanswerable",
+    "query": "Who won the last cricket World Cup?",
+    "expected_sources": [],
+    "evidence": [],
+    "reference_answer": "Not stated in the documents."
+  }
+]

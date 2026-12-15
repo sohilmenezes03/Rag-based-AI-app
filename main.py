@@ -228,10 +228,10 @@ class EnsembleRetriever:
 
     @staticmethod
     def _doc_id(doc: Document, fallback_index: int) -> str:
-       source = doc.metadata.get("source", "unknown")
-       page = doc.metadata.get("page", "")
-       chunk = doc.metadata.get("chunk", doc.metadata.get("chunk_id", fallback_index))
-     return f"{source}::{page}::{chunk}"
+        source = doc.metadata.get("source", "unknown")
+        page = doc.metadata.get("page", "")
+        chunk = doc.metadata.get("chunk", doc.metadata.get("chunk_id", fallback_index))
+        return f"{source}::{page}::{chunk}"
 
     def get_relevant_documents(self, query: str) -> List[Document]:
         fused_scores: Dict[str, float] = {}
